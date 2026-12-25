@@ -1,0 +1,20 @@
+10 virtual patients, 33610 CGM readings
+train: 23890 windows (days 1-5), test: 9510 windows (days 6-7)
+hypoglycaemic readings (<70 mg/dL) in test targets: 4.6%
+
+                                      RMSE (mg/dL)  MAE (mg/dL)  Clarke A (%)  Clarke A+B (%)  Clarke D+E (%)  hypo sensitivity (%)  hypo precision (%)  early warning of new lows (%)
+model                                                                                                                                                                                 
+Persistence (glucose stays the same)          16.8         12.7          87.2            99.2             0.8                  71.4                71.4                            0.0
+Linear trend extrapolation                    24.4         18.6          70.8            99.2             0.7                  79.1                42.4                           46.0
+Ridge regression                              12.8          9.8          93.4            98.8             1.2                  62.5                90.5                            3.2
+Gradient boosting                             11.9          9.1          94.8            99.2             0.8                  69.1                86.1                            6.3
+
+Ablation - gradient boosting without meal/insulin features: RMSE 13.8, early warning of new lows 3.2%
+New-low events in test set (fine now, low in 30 min): 126
+
+Gradient boosting alarm threshold trade-off:
+  alarm if forecast < 70 mg/dL: catches  69.1% of lows,   6.3% of new lows early,  86.1% of alarms are real
+  alarm if forecast < 75 mg/dL: catches  74.3% of lows,  17.5% of new lows early,  72.7% of alarms are real
+  alarm if forecast < 80 mg/dL: catches  85.0% of lows,  51.6% of new lows early,  58.9% of alarms are real
+  alarm if forecast < 85 mg/dL: catches  92.7% of lows,  76.2% of new lows early,  45.1% of alarms are real
+  alarm if forecast < 90 mg/dL: catches  96.4% of lows,  88.9% of new lows early,  34.5% of alarms are real
