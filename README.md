@@ -73,7 +73,7 @@ RMSE treats every 20 mg/dL error the same. Clinically, they are not the same: pr
 ## Limitations
 
 - **Simulated patients.** The simulator is well validated, but real data adds exercise, stress, illness, sensor dropouts and missed meal logs.
-- **Small number of lows.** The test set has 126 new-low events, and one long overnight low dominates the hypoglycaemic readings. CGM readings are capped at 39 mg/dL, as on real sensors.
+- **Small number of lows.** The test set has 126 new-low events, and one virtual patient accounts for about 70% of the hypoglycaemic readings in the test days. CGM readings are capped at 39 mg/dL, as on real sensors.
 - **Meal and insulin features assume these are logged.** That's true for pump users, but less reliable for people on injections.
 
 ## Run it
